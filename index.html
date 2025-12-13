@@ -4,9 +4,16 @@
 <meta charset="UTF-8">
 <title>GTA5-Hush-Mods</title>
 
+<!-- Open Graph -->
+<meta property="og:title" content="GTA5 Hush Mods">
+<meta property="og:description" content="GTA 5 modder portfolio & inventory. Custom mods, assets, and commissions.">
+<meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/logo.png">
+<meta property="og:url" content="https://hushgazer.github.io/portfolio/">
+<meta property="og:type" content="website">
+
 <style>
 :root{--red:#ff4b5c;--bg:#050816;--card:#171821}
-
+html,body{height:100%}
 body{
   background:var(--bg);
   color:#fff;
@@ -15,16 +22,29 @@ body{
   margin:auto;
   padding:40px 32px;
 }
+a{color:inherit;text-decoration:none}
 
+/* header */
+.header-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
+.header-top{display:flex;align-items:center;gap:14px}
+.logo-img{height:64px;width:64px;border-radius:18px;border:2px solid #fff;object-fit:cover}
+.logo-text{font-size:30px;font-weight:bold}
+.nav-bar{padding:10px 12px;margin:12px auto 26px;display:inline-flex;gap:8px;border-radius:999px}
+.nav-link{font-size:14px;font-weight:bold;padding:10px 18px;border-radius:999px}
+.nav-link.current{background:var(--red)}
+.divider{opacity:.6;padding:0 8px}
+
+/* layout */
+.section-box{
+  background:#0b1020;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:26px;
+}
 h1{font-size:26px;margin-bottom:14px}
 
-.filters{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .filter{
   position:relative;
   padding:6px 26px 6px 14px;
@@ -33,9 +53,7 @@ h1{font-size:26px;margin-bottom:14px}
   font-size:13px;
   cursor:pointer;
 }
-
 .filter.active{background:var(--red)}
-
 .filter .close{
   display:none;
   position:absolute;
@@ -49,15 +67,10 @@ h1{font-size:26px;margin-bottom:14px}
   line-height:18px;
   text-align:center;
 }
-
 .filter.active .close{display:block}
 
-.grid{
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
-}
-
+/* grid */
+.grid{display:flex;flex-wrap:wrap;gap:20px}
 .item{
   width:280px;
   background:var(--card);
@@ -67,58 +80,76 @@ h1{font-size:26px;margin-bottom:14px}
   text-align:center;
   transition:.16s;
 }
-
-.item:hover{
-  transform:translateY(-4px);
-  border-color:#ffcc4d;
-}
-
+.item:hover{transform:translateY(-4px);border-color:#ffcc4d}
 .image-wrapper{
   position:relative;
   border-radius:12px;
   overflow:hidden;
   height:160px;
 }
-
-.item img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.item img{width:100%;height:100%;object-fit:cover}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.18s;
 }
-
-.name{
-  margin-top:10px;
-  font-size:15px;
+.image-wrapper:hover .overlay{opacity:1}
+.overlay-btn{
+  padding:8px 18px;
+  border-radius:999px;
+  background:#5865F2;
+  border:1px solid #fff;
+  color:#fff;
+  cursor:pointer;
 }
+.name{margin-top:10px;font-size:15px}
 </style>
 </head>
 
 <body>
 
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <img src="assets/logo.png" class="logo-img">
+      <div class="logo-text">GTA5-Hush-Mods</div>
+    </div>
+    <div class="nav-bar">
+      <span class="nav-link current">Inventory</span>
+      <span class="divider">|</span>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section class="section-box">
 <h1>Inventory</h1>
 
-<!-- FILTER BUBBLES -->
+<!-- FILTERS -->
 <div class="filters" id="filters"></div>
 
-<!-- GALLERY -->
+<!-- GRID -->
 <div id="gallery" class="grid"></div>
+</section>
 
 <script>
-const FILTERS = [
-  "upgrading","sonic","strongest","venom",
-  "spiderman","dino","flash","mario","bikes","knuckles"
-];
+const DISCORD_LINK = "https://discord.gg/vTjXFNp82S";
+const FILTERS=["upgrading","sonic","strongest","venom","spiderman","dino","flash","mario","bikes","knuckles"];
 
-const filtersEl = document.getElementById("filters");
-const gallery = document.getElementById("gallery");
-let items = [];
+const filtersEl=document.getElementById("filters");
+const gallery=document.getElementById("gallery");
+let items=[];
 
-/* build filter bubbles */
+/* build filters */
 FILTERS.forEach(k=>{
   const b=document.createElement("div");
   b.className="filter";
   b.innerHTML=`${k}<span class="close">×</span>`;
-
   b.onclick=e=>{
     if(e.target.classList.contains("close")){
       b.classList.remove("active");
@@ -127,33 +158,39 @@ FILTERS.forEach(k=>{
     }
     document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
-    items.forEach(i=>{
-      i.style.display = i.dataset.name.includes(k) ? "" : "none";
-    });
+    items.forEach(i=>i.style.display=i.dataset.name.includes(k)?"":"none");
   };
   filtersEl.appendChild(b);
 });
 
-/* load inventory */
+/* load images */
 fetch("images_inv/images.json")
 .then(r=>r.json())
 .then(images=>{
   images.forEach(img=>{
-    const name = img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
+    const name=img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
     const d=document.createElement("div");
     d.className="item";
     d.dataset.name=name.toLowerCase();
     d.innerHTML=`
       <div class="image-wrapper">
         <img src="images_webp/${img}?v=2" onerror="this.src='images/${img}?v=2'">
+        <div class="overlay">
+          <button class="overlay-btn">Join Discord</button>
+        </div>
       </div>
       <div class="name">${name}</div>
     `;
+    d.querySelector("button").onclick=()=>window.open(DISCORD_LINK,"_blank");
     gallery.appendChild(d);
     items.push(d);
   });
 });
 </script>
+
+<footer class="section-box" style="text-align:center">
+<small>Portfolio showcase only. No files distributed.</small>
+</footer>
 
 </body>
 </html>
