@@ -1,220 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>GTA5-Hush-Mods</title>
+<meta charset="UTF-8">
+<title>GTA5-Hush-Mods</title>
 
-    <!-- Open Graph / Discord preview -->
-    <meta property="og:title" content="GTA5 Hush Mods">
-    <meta property="og:description" content="GTA 5 modder portfolio & inventory. Custom mods, assets, and commissions.">
-    <meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/logo.png">
-    <meta property="og:url" content="https://hushgazer.github.io/portfolio/">
-    <meta property="og:type" content="website">
+<style>
+:root{--red:#ff4b5c;--bg:#050816;--card:#171821}
 
-    <style>
-        :root{--red:#ff4b5c;--bg:#050816;--card:#171821}
-        html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:Arial,sans-serif;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 32px;
+}
 
-        body {
-            background: var(--bg);
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            max-width: 1200px;
-            margin: auto;
-            padding: 40px 32px;
-        }
+h1{font-size:26px;margin-bottom:14px}
 
-        a { color: inherit; text-decoration: none; }
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
 
-        .header-inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+.filter{
+  position:relative;
+  padding:6px 26px 6px 14px;
+  border-radius:999px;
+  background:#1f6bff;
+  font-size:13px;
+  cursor:pointer;
+}
 
-        .header-top {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+.filter.active{background:var(--red)}
 
-        .logo-img {
-            height: 64px;
-            width: 64px;
-            border-radius: 18px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 12px rgba(0,0,0,0.5);
-            object-fit: cover;
-        }
+.filter .close{
+  display:none;
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  width:18px;
+  height:18px;
+  background:#000;
+  border-radius:50%;
+  font-size:12px;
+  line-height:18px;
+  text-align:center;
+}
 
-        .logo-text {
-            font-size: 30px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+.filter.active .close{display:block}
 
-        .nav-bar {
-            padding: 10px 12px;
-            margin: 12px auto 26px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 10px 24px rgba(0,0,0,0.5);
-            border-radius: 999px;
-        }
+.grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
 
-        .nav-link {
-            font-size: 14px;
-            text-transform: uppercase;
-            font-weight: bold;
-            padding: 10px 18px;
-            border-radius: 999px;
-            transition: background 160ms ease, transform 160ms ease;
-        }
+.item{
+  width:280px;
+  background:var(--card);
+  padding:12px;
+  border-radius:16px;
+  border:2px solid #1f6bff;
+  text-align:center;
+  transition:.16s;
+}
 
-        .nav-link.current {
-            background: var(--red);
-        }
+.item:hover{
+  transform:translateY(-4px);
+  border-color:#ffcc4d;
+}
 
-        .nav-link:hover { transform: translateY(-2px); }
+.image-wrapper{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  height:160px;
+}
 
-        .divider { opacity: 0.6; padding: 0 8px; }
+.item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 
-        h1 { font-size: 26px; margin-bottom: 14px; }
-
-        .section-box {
-            background: #0b1020;
-            border-radius: 18px;
-            padding: 22px;
-            border: 1px solid #121827;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-            margin-bottom: 26px;
-        }
-
-        .grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .item {
-            width: 280px;
-            background: var(--card);
-            padding: 12px;
-            border-radius: 16px;
-            border: 2px solid #1f6bff;
-            text-align: center;
-            transition: 0.16s ease;
-        }
-
-        .item:hover {
-            transform: translateY(-4px);
-            border-color: #ffcc4d;
-        }
-
-        .image-wrapper {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            height: 160px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.18s ease;
-        }
-
-        .image-wrapper:hover .overlay { opacity: 1; }
-
-        .overlay-title { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
-        .overlay-text { font-size: 13px; opacity: 0.9; margin-bottom: 10px; }
-
-        .overlay-btn {
-            padding: 8px 18px;
-            border-radius: 999px;
-            border: 1px solid #ffffff;
-            background: #5865F2;
-            color: #ffffff;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .name { margin-top: 10px; font-size: 15px; }
-    </style>
+.name{
+  margin-top:10px;
+  font-size:15px;
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <div class="header-inner">
-        <div class="header-top">
-            <img src="assets/logo.png" class="logo-img" alt="logo">
-            <div class="logo-text">GTA5-Hush-Mods</div>
-        </div>
+<h1>Inventory</h1>
 
-        <div class="nav-bar" id="navBar">
-            <span class="nav-link current">Inventory</span>
-            <span class="divider">|</span>
-            <a href="portfolio.html" class="nav-link">Portfolio</a>
-        </div>
-    </div>
-</header>
+<!-- FILTER BUBBLES -->
+<div class="filters" id="filters"></div>
 
-<section class="section-box">
-    <h1>Inventory</h1>
-    <div id="gallery" class="grid"></div>
-</section>
+<!-- GALLERY -->
+<div id="gallery" class="grid"></div>
 
 <script>
-const DISCORD_LINK = "https://discord.gg/vTjXFNp82S";
+const FILTERS = [
+  "upgrading","sonic","strongest","venom",
+  "spiderman","dino","flash","mario","bikes","knuckles"
+];
 
-fetch("images_inv/images.json")
-.then(r => r.json())
-.then(images => {
-    const g = document.getElementById("gallery");
-    images.forEach(img => {
-        const name = img.replace(/\.[^/.]+$/, "").replace(/_/g," ");
-        const d = document.createElement("div");
-        d.className = "item";
-        d.innerHTML = `
-            <div class="image-wrapper">
-                <img src="images_webp/${img}?v=1" onerror="this.src='images/${img}?v=1'">
-                <div class="overlay">
-                    <div>
-                        <div class="overlay-title">Join Discord</div>
-                        <div class="overlay-text">Previews, updates, commissions</div>
-                        <button class="overlay-btn">Join</button>
-                    </div>
-                </div>
-            </div>
-            <div class="name">${name}</div>
-        `;
-        d.querySelector("button").onclick = () => window.open(DISCORD_LINK,"_blank");
-        g.appendChild(d);
+const filtersEl = document.getElementById("filters");
+const gallery = document.getElementById("gallery");
+let items = [];
+
+/* build filter bubbles */
+FILTERS.forEach(k=>{
+  const b=document.createElement("div");
+  b.className="filter";
+  b.innerHTML=`${k}<span class="close">×</span>`;
+
+  b.onclick=e=>{
+    if(e.target.classList.contains("close")){
+      b.classList.remove("active");
+      items.forEach(i=>i.style.display="");
+      return;
+    }
+    document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    items.forEach(i=>{
+      i.style.display = i.dataset.name.includes(k) ? "" : "none";
     });
+  };
+  filtersEl.appendChild(b);
+});
+
+/* load inventory */
+fetch("images_inv/images.json")
+.then(r=>r.json())
+.then(images=>{
+  images.forEach(img=>{
+    const name = img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
+    const d=document.createElement("div");
+    d.className="item";
+    d.dataset.name=name.toLowerCase();
+    d.innerHTML=`
+      <div class="image-wrapper">
+        <img src="images_webp/${img}?v=2" onerror="this.src='images/${img}?v=2'">
+      </div>
+      <div class="name">${name}</div>
+    `;
+    gallery.appendChild(d);
+    items.push(d);
+  });
 });
 </script>
-
-<footer class="section-box" style="text-align:center">
-    <small>Portfolio showcase only. No files distributed.</small>
-</footer>
 
 </body>
 </html>
