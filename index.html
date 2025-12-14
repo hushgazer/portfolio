@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <title>GTA5-Hush-Mods — Inventory v3</title>
 
-<!-- Open Graph / Discord Preview -->
+<!-- Open Graph -->
 <meta property="og:title" content="GTA5 Hush Mods — 3000+ Mods">
-<meta property="og:description" content="3000+ GTA 5 mods available on Google Drive. Filterable inventory. For access, join my Discord.">
+<meta property="og:description" content="3000+ GTA 5 mods on Google Drive. Filterable inventory. For access, join my Discord.">
 <meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/logo.png">
 <meta property="og:url" content="https://hushgazer.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -15,37 +15,67 @@
 <style>
 :root{--red:#ff4b5c;--bg:#050816;--card:#171821}
 html,body{height:100%}
+
 body{
   background:var(--bg);
-  color:#fff;
+  color:#ffffff;
   font-family:Arial,sans-serif;
   max-width:1200px;
   margin:auto;
   padding:40px 32px;
 }
+
 a{color:inherit;text-decoration:none}
 
 /* header */
 .header-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
 .header-top{display:flex;align-items:center;gap:14px}
-.logo-img{height:64px;width:64px;border-radius:18px;border:2px solid #fff;object-fit:cover}
-.logo-text{font-size:30px;font-weight:bold}
-.nav-bar{padding:10px 12px;margin:12px auto 26px;display:inline-flex;gap:8px;border-radius:999px}
-.nav-link{font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;text-transform:uppercase}
+.logo-img{
+  height:64px;
+  width:64px;
+  border-radius:18px;
+  border:2px solid #ffffff;
+  box-shadow:0 0 12px rgba(0,0,0,0.5);
+  object-fit:cover;
+}
+.logo-text{font-size:30px;font-weight:bold;letter-spacing:1px}
+.nav-bar{
+  padding:10px 12px;
+  margin:12px auto 26px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.5);
+  border-radius:999px;
+}
+.nav-link{
+  font-size:14px;
+  font-weight:700;
+  padding:10px 18px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
 .nav-link.current{background:var(--red)}
-.divider{opacity:.6;padding:0 8px}
+.divider{opacity:0.6;padding:0 8px}
 
 /* layout */
 .section-box{
   background:#0b1020;
   border-radius:18px;
   padding:22px;
+  border:1px solid #121827;
+  box-shadow:0 8px 20px rgba(0,0,0,0.45);
   margin-bottom:26px;
 }
 h1{font-size:26px;margin-bottom:14px}
 
 /* filters */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
 .filter{
   position:relative;
   padding:6px 26px 6px 14px;
@@ -81,7 +111,7 @@ h1{font-size:26px;margin-bottom:14px}
   border-radius:16px;
   border:2px solid #1f6bff;
   text-align:center;
-  transition:.16s;
+  transition:0.16s ease;
 }
 .item:hover{transform:translateY(-4px);border-color:#ffcc4d}
 .image-wrapper{
@@ -89,26 +119,34 @@ h1{font-size:26px;margin-bottom:14px}
   border-radius:12px;
   overflow:hidden;
   height:160px;
-  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-.item img{width:100%;height:100%;object-fit:cover}
+.item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 .overlay{
   position:absolute;
   inset:0;
-  background:rgba(0,0,0,.55);
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(6px);
   display:flex;
   align-items:center;
   justify-content:center;
   opacity:0;
-  transition:.18s;
+  transition:opacity 0.18s ease;
 }
 .image-wrapper:hover .overlay{opacity:1}
 .overlay-btn{
   padding:8px 18px;
   border-radius:999px;
+  border:1px solid #ffffff;
   background:#5865F2;
-  border:1px solid #fff;
-  color:#fff;
+  color:#ffffff;
+  font-size:13px;
   cursor:pointer;
 }
 .name{
@@ -124,13 +162,13 @@ h1{font-size:26px;margin-bottom:14px}
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <div class="logo-img" style="background:#333"></div>
+      <img src="assets/logo.png" class="logo-img" alt="logo">
       <div class="logo-text">GTA5-Hush-Mods</div>
     </div>
     <div class="nav-bar">
       <span class="nav-link current">Inventory</span>
       <span class="divider">|</span>
-      <span class="nav-link">Portfolio</span>
+      <a href="portfolio.html" class="nav-link">Portfolio</a>
     </div>
   </div>
 </header>
@@ -143,21 +181,22 @@ h1{font-size:26px;margin-bottom:14px}
 </section>
 
 <script>
-const FILTERS=[
+const DISCORD_LINK = "https://discord.gg/vTjXFNp82S";
+const FILTERS = [
   "upgrading","sonic","strongest","venom",
   "spiderman","dino","flash","mario","bikes","knuckles"
 ];
 
-const filtersEl=document.getElementById("filters");
-const gallery=document.getElementById("gallery");
-let items=[];
+const filtersEl = document.getElementById("filters");
+const gallery = document.getElementById("gallery");
+let items = [];
 
 /* build filters */
 FILTERS.forEach(k=>{
-  const b=document.createElement("div");
-  b.className="filter";
-  b.innerHTML=`${k}<span class="close">×</span>`;
-  b.onclick=e=>{
+  const b = document.createElement("div");
+  b.className = "filter";
+  b.innerHTML = `${k}<span class="close">×</span>`;
+  b.onclick = e => {
     if(e.target.classList.contains("close")){
       b.classList.remove("active");
       items.forEach(i=>i.style.display="");
@@ -166,38 +205,36 @@ FILTERS.forEach(k=>{
     document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
     items.forEach(i=>{
-      i.style.display=i.dataset.name.includes(k)?"":"none";
+      i.style.display = i.dataset.name.includes(k) ? "" : "none";
     });
   };
   filtersEl.appendChild(b);
 });
 
-/* placeholder items */
-[
-  "Sonic Upgrade",
-  "Venom Cars",
-  "Strongest Baby",
-  "Dino Mods",
-  "Spiderman Bikes",
-  "Flash Speed",
-  "Mario Power",
-  "Knuckles God"
-].forEach(n=>{
-  const d=document.createElement("div");
-  d.className="item";
-  d.dataset.name=n.toLowerCase();
-  d.innerHTML=`
-    <div class="image-wrapper">
-      <img src="https://via.placeholder.com/600x400">
-      <div class="overlay">
-        <button class="overlay-btn">Join Discord</button>
+/* load real images */
+fetch("images_inv/images.json")
+.then(r=>r.json())
+.then(images=>{
+  images.forEach(img=>{
+    const name = img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
+    const d = document.createElement("div");
+    d.className = "item";
+    d.dataset.name = name.toLowerCase();
+    d.innerHTML = `
+      <div class="image-wrapper">
+        <img src="images_webp/${img}?v=3"
+             onerror="this.src='images/${img}?v=3'">
+        <div class="overlay">
+          <button class="overlay-btn">Join Discord</button>
+        </div>
       </div>
-    </div>
-    <div class="name">${n}</div>
-  `;
-  d.querySelector("button").onclick=()=>window.open("https://discord.gg/vTjXFNp82S","_blank");
-  gallery.appendChild(d);
-  items.push(d);
+      <div class="name">${name}</div>
+    `;
+    d.querySelector("button").onclick =
+      () => window.open(DISCORD_LINK,"_blank");
+    gallery.appendChild(d);
+    items.push(d);
+  });
 });
 </script>
 
@@ -205,8 +242,11 @@ FILTERS.forEach(k=>{
   style="display:flex;align-items:center;justify-content:center;text-align:center;margin-top:10px;margin-bottom:40px">
   <div style="font-weight:800;font-size:20px">
     3000+ mods on Google Drive — for access join my
-    <a href="https://discord.gg/vTjXFNp82S" target="_blank"
-       style="text-decoration:underline;font-weight:900"> Discord</a>
+    <a href="https://discord.gg/vTjXFNp82S"
+       target="_blank"
+       style="text-decoration:underline;font-weight:900">
+      Discord
+    </a>
   </div>
 </footer>
 
