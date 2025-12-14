@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>GTA5-Hush-Mods</title>
+<title>GTA5-Hush-Mods — Inventory v3</title>
 
-<!-- Open Graph -->
-<meta property="og:title" content="GTA5 Hush Mods">
-<meta property="og:description" content="GTA 5 modder portfolio & inventory. Custom mods, assets, and commissions.">
+<!-- Open Graph / Discord Preview -->
+<meta property="og:title" content="GTA5 Hush Mods — 3000+ Mods">
+<meta property="og:description" content="3000+ GTA 5 mods available on Google Drive. Filterable inventory. For access, join my Discord.">
 <meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/logo.png">
 <meta property="og:url" content="https://hushgazer.github.io/portfolio/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#050816">
 
 <style>
 :root{--red:#ff4b5c;--bg:#050816;--card:#171821}
@@ -30,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .logo-img{height:64px;width:64px;border-radius:18px;border:2px solid #fff;object-fit:cover}
 .logo-text{font-size:30px;font-weight:bold}
 .nav-bar{padding:10px 12px;margin:12px auto 26px;display:inline-flex;gap:8px;border-radius:999px}
-.nav-link{font-size:14px;font-weight:bold;padding:10px 18px;border-radius:999px}
+.nav-link{font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;text-transform:uppercase}
 .nav-link.current{background:var(--red)}
 .divider{opacity:.6;padding:0 8px}
 
@@ -52,6 +53,8 @@ h1{font-size:26px;margin-bottom:14px}
   background:#1f6bff;
   font-size:13px;
   cursor:pointer;
+  font-weight:700;
+  text-transform:uppercase;
 }
 .filter.active{background:var(--red)}
 .filter .close{
@@ -86,6 +89,7 @@ h1{font-size:26px;margin-bottom:14px}
   border-radius:12px;
   overflow:hidden;
   height:160px;
+  background:#222;
 }
 .item img{width:100%;height:100%;object-fit:cover}
 .overlay{
@@ -107,18 +111,10 @@ h1{font-size:26px;margin-bottom:14px}
   color:#fff;
   cursor:pointer;
 }
-.name{margin-top:10px;font-size:15px}
-
-  /* FILTER WORDS: BOLD + CAPS */
-.filter{
+.name{
+  margin-top:10px;
+  font-size:15px;
   font-weight:700;
-  text-transform:uppercase;
-}
-
-/* NAV HEADERS: INVENTORY / PORTFOLIO */
-.nav-link{
-  font-weight:700;
-  text-transform:uppercase;
 }
 </style>
 </head>
@@ -128,30 +124,29 @@ h1{font-size:26px;margin-bottom:14px}
 <header>
   <div class="header-inner">
     <div class="header-top">
-      <img src="assets/logo.png" class="logo-img">
+      <div class="logo-img" style="background:#333"></div>
       <div class="logo-text">GTA5-Hush-Mods</div>
     </div>
     <div class="nav-bar">
       <span class="nav-link current">Inventory</span>
       <span class="divider">|</span>
-      <a href="portfolio.html" class="nav-link">Portfolio</a>
+      <span class="nav-link">Portfolio</span>
     </div>
   </div>
 </header>
 
 <section class="section-box">
-<h1>Inventory</h1>
+  <h1>Inventory</h1>
 
-<!-- FILTERS -->
-<div class="filters" id="filters"></div>
-
-<!-- GRID -->
-<div id="gallery" class="grid"></div>
+  <div class="filters" id="filters"></div>
+  <div id="gallery" class="grid"></div>
 </section>
 
 <script>
-const DISCORD_LINK = "https://discord.gg/vTjXFNp82S";
-const FILTERS=["upgrading","sonic","strongest","venom","spiderman","dino","flash","mario","bikes","knuckles"];
+const FILTERS=[
+  "upgrading","sonic","strongest","venom",
+  "spiderman","dino","flash","mario","bikes","knuckles"
+];
 
 const filtersEl=document.getElementById("filters");
 const gallery=document.getElementById("gallery");
@@ -170,38 +165,49 @@ FILTERS.forEach(k=>{
     }
     document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
-    items.forEach(i=>i.style.display=i.dataset.name.includes(k)?"":"none");
+    items.forEach(i=>{
+      i.style.display=i.dataset.name.includes(k)?"":"none";
+    });
   };
   filtersEl.appendChild(b);
 });
 
-/* load images */
-fetch("images_inv/images.json")
-.then(r=>r.json())
-.then(images=>{
-  images.forEach(img=>{
-    const name=img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
-    const d=document.createElement("div");
-    d.className="item";
-    d.dataset.name=name.toLowerCase();
-    d.innerHTML=`
-      <div class="image-wrapper">
-        <img src="images_webp/${img}?v=2" onerror="this.src='images/${img}?v=2'">
-        <div class="overlay">
-          <button class="overlay-btn">Join Discord</button>
-        </div>
+/* placeholder items */
+[
+  "Sonic Upgrade",
+  "Venom Cars",
+  "Strongest Baby",
+  "Dino Mods",
+  "Spiderman Bikes",
+  "Flash Speed",
+  "Mario Power",
+  "Knuckles God"
+].forEach(n=>{
+  const d=document.createElement("div");
+  d.className="item";
+  d.dataset.name=n.toLowerCase();
+  d.innerHTML=`
+    <div class="image-wrapper">
+      <img src="https://via.placeholder.com/600x400">
+      <div class="overlay">
+        <button class="overlay-btn">Join Discord</button>
       </div>
-      <div class="name">${name}</div>
-    `;
-    d.querySelector("button").onclick=()=>window.open(DISCORD_LINK,"_blank");
-    gallery.appendChild(d);
-    items.push(d);
-  });
+    </div>
+    <div class="name">${n}</div>
+  `;
+  d.querySelector("button").onclick=()=>window.open("https://discord.gg/vTjXFNp82S","_blank");
+  gallery.appendChild(d);
+  items.push(d);
 });
 </script>
 
-<footer class="section-box" style="text-align:center">
-<small>Portfolio showcase only. No files distributed.</small>
+<footer class="section-box"
+  style="display:flex;align-items:center;justify-content:center;text-align:center;margin-top:10px;margin-bottom:40px">
+  <div style="font-weight:800;font-size:20px">
+    3000+ mods on Google Drive — for access join my
+    <a href="https://discord.gg/vTjXFNp82S" target="_blank"
+       style="text-decoration:underline;font-weight:900"> Discord</a>
+  </div>
 </footer>
 
 </body>
