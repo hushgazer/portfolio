@@ -1,262 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>GTA5-Hush-Mods — Inventory v3</title>
-
-<!-- Open Graph -->
-<meta property="og:title" content="GTA5 Hush Mods — 3000+ Mods">
-<meta property="og:description" content="3000+ GTA 5 mods on Google Drive. Filterable inventory. For access, join my Discord.">
-<meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/logo.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hush: GTA 5 mods for YouTube creators</title>
+<meta name="description" content="Characters, giant props and script mods for GTA 5 videos. Send your video idea and get a mod ready to record.">
+<meta property="og:title" content="GTA 5 mods built for your next video">
+<meta property="og:description" content="Videos with my mods passed 1 million views across 8 uploads.">
+<meta property="og:image" content="https://hushgazer.github.io/portfolio/assets/v/RHRjJ_ZTU6Y.webp">
 <meta property="og:url" content="https://hushgazer.github.io/portfolio/">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#050816">
-
+<meta name="theme-color" content="#0b1226">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ff4b5c;--bg:#050816;--card:#171821}
-html,body{height:100%}
-
-body{
-  background:var(--bg);
-  color:#ffffff;
-  font-family:Arial,sans-serif;
-  max-width:1200px;
-  margin:auto;
-  padding:40px 32px;
-}
-
-a{color:inherit;text-decoration:none}
-
-/* header */
-.header-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
-.header-top{display:flex;align-items:center;gap:14px}
-.logo-img{
-  height:64px;
-  width:64px;
-  border-radius:18px;
-  border:2px solid #ffffff;
-  box-shadow:0 0 12px rgba(0,0,0,0.5);
-  object-fit:cover;
-}
-.logo-text{font-size:30px;font-weight:bold;letter-spacing:1px}
-.nav-bar{
-  padding:10px 12px;
-  margin:12px auto 26px;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  box-shadow:0 10px 24px rgba(0,0,0,0.5);
-  border-radius:999px;
-}
-.nav-link{
-  font-size:14px;
-  font-weight:700;
-  padding:10px 18px;
-  border-radius:999px;
-  text-transform:uppercase;
-}
-.nav-link.current{background:var(--red)}
-.divider{opacity:0.6;padding:0 8px}
-
-/* layout */
-.section-box{
-  background:#0b1020;
-  border-radius:18px;
-  padding:22px;
-  border:1px solid #121827;
-  box-shadow:0 8px 20px rgba(0,0,0,0.45);
-  margin-bottom:26px;
-}
-h1{font-size:26px;margin-bottom:14px}
-
-/* filters */
-.filters{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:16px;
-}
-.filter{
-  position:relative;
-  padding:6px 26px 6px 14px;
-  border-radius:999px;
-  background:#1f6bff;
-  font-size:13px;
-  cursor:pointer;
-  font-weight:700;
-  text-transform:uppercase;
-}
-.filter.active{background:var(--red)}
-.filter .close{
-  display:none;
-  position:absolute;
-  top:-6px;
-  right:-6px;
-  width:18px;
-  height:18px;
-  background:#000;
-  border-radius:50%;
-  font-size:12px;
-  line-height:18px;
-  text-align:center;
-}
-.filter.active .close{display:block}
-
-/* grid */
-.grid{display:flex;flex-wrap:wrap;gap:20px}
-.item{
-  width:280px;
-  background:var(--card);
-  padding:12px;
-  border-radius:16px;
-  border:2px solid #1f6bff;
-  text-align:center;
-  transition:0.16s ease;
-}
-.item:hover{transform:translateY(-4px);border-color:#ffcc4d}
-.image-wrapper{
-  position:relative;
-  border-radius:12px;
-  overflow:hidden;
-  height:160px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.item img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.overlay{
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,0.55);
-  backdrop-filter:blur(6px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:0;
-  transition:opacity 0.18s ease;
-}
-.image-wrapper:hover .overlay{opacity:1}
-.overlay-btn{
-  padding:8px 18px;
-  border-radius:999px;
-  border:1px solid #ffffff;
-  background:#5865F2;
-  color:#ffffff;
-  font-size:13px;
-  cursor:pointer;
-}
-.name{
-  margin-top:10px;
-  font-size:15px;
-  font-weight:700;
-}
+:root{--night:#0b1226;--panel:#131d38;--gold:#ffc933;--snow:#fff;--mist:#b9c6e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--snow);font:17px/1.55 Barlow,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Barlow Condensed',Bahnschrift,sans-serif;font-weight:800;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
+h3{font-size:26px;margin-bottom:6px}
+p{color:var(--mist);max-width:60ch}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font:800 26px 'Barlow Condensed',sans-serif;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:var(--gold);color:var(--night);font:800 23px 'Barlow Condensed',sans-serif;text-decoration:none}
+.btn.line{background:transparent;color:var(--snow);border:2px solid #44557f}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center;padding-top:26px;padding-bottom:64px}
+.hero p{margin-top:18px;font-size:19px}
+.v{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--panel);text-decoration:none}
+.v img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.v span{display:block;padding:10px 12px 12px;font-size:15px;line-height:1.35;color:var(--mist)}
+.v b{display:block;color:var(--gold);font:800 26px 'Barlow Condensed',sans-serif}
+.v.yours{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;border:2px dashed #44557f;background:transparent;color:var(--mist)}
+.v.yours b{font-size:30px}
+.v.big{border:3px solid var(--gold)}
+.v.big b{font-size:40px}
+main section:nth-child(n){padding-top:56px;padding-bottom:56px}
+.grid{display:grid;gap:16px;margin-top:24px}
+.videos{grid-template-columns:repeat(4,1fr)}
+.builds{grid-template-columns:repeat(3,1fr)}
+.builds figure{background:var(--panel);border-radius:10px;overflow:hidden}
+.builds img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.builds figcaption{padding:12px;font-weight:600}
+.people{display:flex;flex-wrap:wrap;gap:20px 28px;margin-top:24px;list-style:none}
+.people li{display:flex;align-items:center;gap:10px;font-weight:600}
+.people img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.steps{grid-template-columns:repeat(3,1fr);list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border-radius:10px;padding:22px}
+.steps li::before{content:counter(s);display:block;font:800 44px 'Barlow Condensed',sans-serif;color:var(--gold)}
+.ask{background:var(--gold);color:var(--night)}
+.ask p{color:var(--night)}
+.ask .btn{background:var(--night);color:var(--snow)}
+.ask .btn.line{background:transparent;color:var(--night);border-color:var(--night)}
+.ask .also{margin-top:18px;font-weight:600;overflow-wrap:anywhere}
+footer{padding:28px 20px;text-align:center;color:var(--mist);font-size:15px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:26px;padding-bottom:30px}.videos,.builds{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
+@media(max-width:520px){.videos{grid-template-columns:1fr}.builds{gap:10px}.builds figcaption{font-size:15px;padding:8px 10px}.actions .btn{width:100%}main section:nth-child(n){padding-top:38px;padding-bottom:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="header-top">
-      <img src="assets/logo.png" class="logo-img" alt="logo">
-      <div class="logo-text">GTA5-Hush-Mods</div>
-    </div>
-    <div class="nav-bar">
-      <span class="nav-link current">Inventory</span>
-      <span class="divider">|</span>
-      <a href="portfolio.html" class="nav-link">Portfolio</a>
-    </div>
-  </div>
-</header>
-
-<section class="section-box">
-  <h1>Inventory</h1>
-
-  <div class="filters" id="filters"></div>
-  <div id="gallery" class="grid"></div>
-</section>
-
-<script>
-const DISCORD_LINK = "https://discord.gg/vTjXFNp82S";
-const FILTERS = [
-  "upgrading","sonic","strongest","venom",
-  "spiderman","dino","flash","mario","bikes","knuckles"
-];
-
-const filtersEl = document.getElementById("filters");
-const gallery = document.getElementById("gallery");
-let items = [];
-
-/* build filters */
-FILTERS.forEach(k=>{
-  const b = document.createElement("div");
-  b.className = "filter";
-  b.innerHTML = `${k}<span class="close">×</span>`;
-  b.onclick = e => {
-    if(e.target.classList.contains("close")){
-      b.classList.remove("active");
-      items.forEach(i=>i.style.display="");
-      return;
-    }
-    document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");
-    items.forEach(i=>{
-      i.style.display = i.dataset.name.includes(k) ? "" : "none";
-    });
-  };
-  filtersEl.appendChild(b);
-});
-
-/* load real images */
-fetch("images_inv/images.json")
-.then(r=>r.json())
-.then(images=>{
-  images.forEach(img=>{
-    const name = img.replace(/\.[^/.]+$/,"").replace(/_/g," ");
-    const d = document.createElement("div");
-    d.className = "item";
-    d.dataset.name = name.toLowerCase();
-    d.innerHTML = `
-      <div class="image-wrapper">
-        <img src="images_webp/${img}?v=3"
-             onerror="this.src='images/${img}?v=3'">
-        <div class="overlay">
-          <button class="overlay-btn">Join Discord</button>
-        </div>
-      </div>
-      <div class="name">${name}</div>
-    `;
-    d.querySelector("button").onclick =
-      () => window.open(DISCORD_LINK,"_blank");
-    gallery.appendChild(d);
-    items.push(d);
-  });
-});
-</script>
-
-<footer class="section-box"
-  style="display:flex;align-items:center;justify-content:center;text-align:center;margin-top:10px;margin-bottom:40px">
-  <div style="font-weight:800;font-size:20px">
-    3000+ mods on Google Drive — for access join my
-    <a href="https://discord.gg/vTjXFNp82S"
-       target="_blank"
-       style="text-decoration:underline;font-weight:900">
-      Discord
-    </a>
-     <br>
-  <span style="font-size:16px;font-weight:600">
-    hushgazer@gmail.com
-  </span>
-    <br>
-  <span style="font-size:16px;font-weight:600">
-    WhatsApp: 8149125014
-  </span>
-  </div>
-</footer>
-
+<header class="wrap"><a class="brand" href="./"><img src="assets/logo.png" alt="">Hush</a><nav><a href="inventory.html">All mods</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="wrap hero">
+<div><h1>GTA 5 mods built for your next video</h1>
+<p>I make the characters, giant props and script mods. You press record. Videos with my work passed 1 million views across the 8 shown here.</p>
+<div class="actions"><a class="btn" href="https://discord.gg/vTjXFNp82S" target="_blank" rel="noopener">Send me your video idea</a><a class="btn line" href="#videos">Watch the videos</a></div></div>
+<a class="v big" href="https://www.youtube.com/watch?v=RHRjJ_ZTU6Y" target="_blank" rel="noopener"><img src="assets/v/RHRjJ_ZTU6Y.webp" alt="Upgrading to Sandworm Sonic, watch on YouTube" width="1280" height="720"><span><b>594K views</b>Upgrading to Sandworm Sonic</span></a>
+</div>
+<section class="wrap" id="videos"><h2>See the mods in real videos</h2><p>I made the mods, the channels made the videos. View counts as of December 2026.</p>
+<div class="grid videos"><a class="v" href="https://www.youtube.com/watch?v=_De_Td8ufhE" target="_blank" rel="noopener"><img src="assets/v/_De_Td8ufhE.webp" alt="What left this giant bone?, watch on YouTube" width="1280" height="720" loading=lazy><span><b>208K views</b>What left this giant bone?</span></a><a class="v" href="https://www.youtube.com/watch?v=7Hb2Me9m-sw" target="_blank" rel="noopener"><img src="assets/v/7Hb2Me9m-sw.webp" alt="Something is in Grinch's body, watch on YouTube" width="1280" height="720" loading=lazy><span><b>120K views</b>Something is in Grinch's body</span></a><a class="v" href="https://www.youtube.com/watch?v=_EMR5kDVmRg" target="_blank" rel="noopener"><img src="assets/v/_EMR5kDVmRg.webp" alt="What left this giant tree?, watch on YouTube" width="1280" height="720" loading=lazy><span><b>66K views</b>What left this giant tree?</span></a><a class="v" href="https://www.youtube.com/watch?v=62GTDAdMTMk" target="_blank" rel="noopener"><img src="assets/v/62GTDAdMTMk.webp" alt="What's inside Elf on the Shelf?, watch on YouTube" width="1280" height="720" loading=lazy><span><b>19K views</b>What's inside Elf on the Shelf?</span></a><a class="v" href="https://www.youtube.com/watch?v=hoksFYcYVOo" target="_blank" rel="noopener"><img src="assets/v/hoksFYcYVOo.webp" alt="Grinch cursed car, watch on YouTube" width="1280" height="720" loading=lazy><span><b>15K views</b>Grinch cursed car</span></a><a class="v" href="https://www.youtube.com/watch?v=qKlnmMeSry0" target="_blank" rel="noopener"><img src="assets/v/qKlnmMeSry0.webp" alt="Snow rises every second, watch on YouTube" width="1280" height="720" loading=lazy><span><b>12K views</b>Snow rises every second</span></a><a class="v" href="https://www.youtube.com/watch?v=Z9aaiH8ju-o" target="_blank" rel="noopener"><img src="assets/v/Z9aaiH8ju-o.webp" alt="I opened the biggest present, watch on YouTube" width="1280" height="720" loading=lazy><span><b>10K views</b>I opened the biggest present</span></a><a class="v yours" href="#contact"><b>Your video next</b>Send me the idea</a></div></section>
+<section class="wrap"><h2>What I can build for you</h2><p>Over 1000 mods made so far. These are screenshots from the game.</p>
+<div class="grid builds"><figure><img src="images_webp/Gold_venom.webp" alt="Characters that upgrade stage by stage" loading="lazy" width="640" height="400"><figcaption>Characters that upgrade stage by stage</figcaption></figure><figure><img src="images_webp/Strongest_Baby_Ever.webp" alt="Weak to strongest, one story" loading="lazy" width="640" height="400"><figcaption>Weak to strongest, one story</figcaption></figure><figure><img src="images_webp/dragons_mod.webp" alt="Creatures and giants" loading="lazy" width="640" height="400"><figcaption>Creatures and giants</figcaption></figure><figure><img src="images_webp/kong_bundle.webp" alt="Full character sets" loading="lazy" width="640" height="400"><figcaption>Full character sets</figcaption></figure><figure><img src="images_webp/venom_cars.webp" alt="Themed cars" loading="lazy" width="640" height="400"><figcaption>Themed cars</figcaption></figure><figure><img src="images_webp/upgrading_flash_bikes.webp" alt="Themed bikes" loading="lazy" width="640" height="400"><figcaption>Themed bikes</figcaption></figure></div>
+<div class="actions"><a class="btn line" href="inventory.html">Browse all mods</a></div></section>
+<section class="wrap"><h2>Creators I have worked with</h2>
+<ul class="people"><li><img src="assets/kweblekop.jpg" alt="" loading="lazy">Kweblekop</li><li><img src="assets/bloo.jpg" alt="" loading="lazy">Bloo</li><li><img src="assets/kingcrane.jpg" alt="" loading="lazy">King Crane</li><li><img src="assets/caylus.jpg" alt="" loading="lazy">Caylus</li><li><img src="assets/nought.jpg" alt="" loading="lazy">Nought</li><li><img src="assets/simplychris.jpg" alt="" loading="lazy">Simply Chris</li><li><img src="assets/checkpoint.jpg" alt="" loading="lazy">Checkpoint</li></ul></section>
+<section class="wrap"><h2>How it works</h2>
+<ol class="grid steps"><li><h3>Send your idea</h3><p>One sentence is enough. A title or a thumbnail sketch works too.</p></li>
+<li><h3>I build and test it</h3><p>The mod is made and tried inside the game.</p></li>
+<li><h3>You record</h3><p>Install the download and film your video.</p></li></ol></section>
+<section class="ask" id="contact"><div class="wrap"><h2>Got a video idea? Send it today.</h2><p>Tell me what should happen on screen and I will tell you how I would build it.</p>
+<div class="actions"><a class="btn" href="https://discord.gg/vTjXFNp82S" target="_blank" rel="noopener">Message me on Discord</a><a class="btn line" href="mailto:hushgazer@gmail.com?subject=Video%20idea">Email me</a></div>
+<p class="also">hushgazer@gmail.com<br>WhatsApp: 8149125014</p></div></section>
+</main>
+<footer>&copy; Hush</footer>
 </body>
 </html>
